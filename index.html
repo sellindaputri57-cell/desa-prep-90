@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243e">
+<meta name="description" content="Program belajar 90 hari untuk persiapan seleksi perangkat desa: materi, kuis harian, dan tryout.">
+<title>DESA PREP 90 — Persiapan Seleksi Perangkat Desa</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='10' fill='%2310243e'/%3E%3Ctext x='21' y='28' text-anchor='middle' font-family='Arial' font-weight='800' font-size='18' fill='%23d5b36a'%3EDP%3C/text%3E%3C/svg%3E">
+<style>
+:root{--navy:#10243e;--navy2:#183756;--blue:#2f5f91;--gold:#d5b36a;--bg:#f3f6fa;--ink:#1d2b3a;--muted:#56677a;--line:#d6dfe9;--green:#126b49;--red:#ad2f3c}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:14px}
+body{margin:0;background:var(--bg);font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}[tabindex="-1"]:focus{outline:none}
+header{background:linear-gradient(125deg,var(--navy),var(--navy2));color:#fff;padding:22px max(18px,calc((100% - 1120px)/2)) 58px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid #7890aa;border-radius:12px;display:grid;place-items:center;font-weight:800;color:var(--gold);font-size:19px;flex:none}
+.brand h1{font-size:18px;line-height:1.25;margin:0}.brand small{color:#c3d0df;font-size:13px}
+.hero{display:grid;grid-template-columns:1fr 280px;gap:24px;align-items:end;margin-top:26px}.hero h2{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 8px;overflow-wrap:anywhere}.hero p{margin:0;color:#d0dbe7;max-width:60ch}
+.hero label{font-size:14px;color:#d0dbe7}.hero .field{margin:4px 0 0;border-color:#7890aa}
+.wrap{max-width:1156px;margin:-36px auto 0;padding:0 18px}
+.stats,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #10243e0d}
+.stats{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;margin-bottom:16px}.stat{padding:16px 18px;border-left:1px solid var(--line)}.stat:first-child{border:0}
+.stat b{font-size:26px;line-height:1.2;color:var(--navy);font-variant-numeric:tabular-nums}.stat span{display:block;font-size:14px;color:var(--muted)}
+.bar{height:9px;background:#e4eaf1;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+.stat .bar{margin:6px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel{padding:20px;margin-bottom:16px}.panel h3{margin:0 0 10px;color:var(--navy);font-size:18px;line-height:1.3}
+.lesson{padding:26px}.eyebrow{font-size:14px;color:var(--blue);font-weight:700}
+.lesson h2{color:var(--navy);font-size:27px;line-height:1.2;margin:4px 0 8px}.lesson h3{margin:24px 0 8px}.lesson p{margin:6px 0 10px}
+.lesson ul{padding-left:20px;margin:0}.lesson li{margin:7px 0}.lesson li::marker{color:#a98435}
+.callout{background:#faf4e5;padding:14px 16px;border-radius:10px;margin:14px 0}
+.lesson .quizhead{border-top:1px solid var(--line);padding-top:22px;margin-top:26px}
+.btn{border:0;border-radius:9px;background:var(--navy);color:#fff;padding:10px 18px;min-height:44px;font-weight:650;cursor:pointer}.btn:hover{background:#1e4266}
+.btn.secondary{background:#e4ecf5;color:var(--navy)}.btn.secondary:hover{background:#d5e1ee}.btn.danger{background:#fbeaec;color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.quizbar{position:sticky;top:0;z-index:2;background:#fff;padding:10px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:15px}.quizbar .bar{flex:1 0 100%}
+#timer{font-size:19px;font-variant-numeric:tabular-nums;color:var(--navy)}#timer.urgent{color:var(--red)}
+.question{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 12px;scroll-margin-top:70px}.question legend{float:left;width:100%;font-weight:650;padding:0;margin-bottom:8px}.question legend+*{clear:both}
+.option,.task{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:7px 0;cursor:pointer}
+.option span,.task span{flex:1}.option input,.task input{width:18px;height:18px;margin:4px 0 0;flex:none;accent-color:var(--navy)}
+.option:hover,.task:hover{border-color:var(--blue)}.option:has(:checked){border-color:var(--blue);background:#eef4fa}
+.option:has(:disabled){cursor:default;border-color:var(--line)}.option em{font-style:normal;font-size:14px;font-weight:700}
+.option.correct:has(input){border-color:#4fa983;background:#ebf7f1}.option.correct em{color:var(--green)}.option.wrong:has(input){border-color:#d9808a;background:#fdf0f1}.option.wrong em{color:var(--red)}
+.explain{background:#f0f4f8;padding:12px 14px;border-radius:9px;font-size:15px;margin-top:8px}
+.result{display:flex;gap:18px;align-items:center;background:#faf4e5;border-radius:12px;padding:16px 18px;margin:12px 0}.result.good{background:#e4f4ec}.result p{margin:2px 0}.score{font-size:46px;line-height:1;font-weight:800;color:var(--navy);flex:none}
+.muted{color:var(--muted);font-size:14px}.panel>.muted{margin:6px 0 12px}.error{color:var(--red);font-weight:650;margin:6px 0}.error:empty{display:none}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#e9eef5;border-radius:10px;padding:4px;margin-bottom:12px}.tabs button{border:0;background:none;border-radius:7px;min-height:44px;padding:4px;line-height:1.2;color:var(--ink);cursor:pointer;font-weight:650;font-size:14px}.tabs small{display:block;font-weight:400;font-size:13px;color:var(--muted)}.tabs [aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #10243e2b}
+.daylist{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.daybtn{border:1px solid var(--line);background:#fff;border-radius:9px;min-height:48px;padding:3px;cursor:pointer;color:var(--ink);font-weight:650;font-size:15px;line-height:1.15}.daybtn small{display:block;font-weight:400;font-size:13px;min-height:15px}
+.daybtn.try{border-color:#b98f36}.daybtn.done{background:#e4f4ec;color:var(--green)}.daybtn:disabled{background:#eef1f5;color:#75818e;cursor:not-allowed}.daybtn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cat{margin:10px 0}.cat>div:first-child{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}.cat .bar i{background:#2b8a63}.cat .bar i.low{background:var(--gold)}
+.field{width:100%;min-height:44px;padding:9px 12px;border:1px solid #aebccb;border-radius:8px;margin:4px 0 10px;background:#fff;color:var(--ink)}
+summary{cursor:pointer;font-weight:650;color:var(--navy);font-size:18px;min-height:28px}details[open] summary{margin-bottom:10px}
+.notice{font-size:15px;color:#574518;background:#fff8e8;border:1px solid #ecd9a4;border-radius:12px;padding:14px 16px;margin-bottom:16px}.notice.bad{background:#fdf0f1;border-color:#d9808a;color:#7c1f2a}
+footer{text-align:center;padding:18px 18px 34px;color:var(--muted);font-size:14px}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:1fr;gap:16px}.daylist{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:12px 14px}.stat:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}.stat:nth-child(2){border-left:0}.wrap{padding:0 12px}.panel{padding:16px}.lesson h2{font-size:24px}.result{gap:14px;padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,.stats,aside,.actions,.quizbar,footer{display:none}.wrap{margin:0}.layout{display:block}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark" aria-hidden="true">DP</div><div><h1>DESA PREP 90</h1><small>Program persiapan seleksi perangkat desa</small></div></div>
+ <div class="hero"><div><h2 id="greeting">Belajar terarah. Siap melayani.</h2><p>Sekitar 30 menit per hari selama 90 hari: baca materi, kerjakan kuis, lalu pelajari pembahasannya.</p></div>
+ <div><label for="name">Nama peserta</label><input class="field" id="name" maxlength="60" autocomplete="name" placeholder="Tulis namamu"></div></div>
+</header>
+<main class="wrap">
+ <section class="stats" aria-label="Ringkasan progres">
+  <div class="stat"><b id="doneCount">0/90</b><div class="bar" id="progress" role="progressbar" aria-label="Hari selesai" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0"><i id="progressBar"></i></div><span id="progressText"></span></div>
+  <div class="stat"><b id="avgScore">–</b><span>Nilai rata-rata</span></div>
+  <div class="stat"><b id="bestScore">–</b><span>Nilai terbaik</span></div>
+  <div class="stat"><b id="streak">0</b><span>Hari beruntun</span></div>
+ </section>
+ <div class="notice bad" id="storageWarn" role="alert" hidden>Browser ini tidak dapat menyimpan progres. Matikan mode penyamaran atau kosongkan ruang penyimpanan.</div>
+ <div class="layout">
+  <section class="panel lesson" id="lessonPanel" aria-label="Ruang belajar"><div id="lesson"><noscript>Aktifkan JavaScript untuk membuka materi dan kuis.</noscript></div></section>
+  <aside>
+   <section class="panel">
+    <h3>Kalender belajar</h3>
+    <div class="tabs" id="phaseTabs"><button type="button" data-phase="1">Fase 1<small>Hari 1–30</small></button><button type="button" data-phase="2">Fase 2<small>Hari 31–60</small></button><button type="button" data-phase="3">Fase 3<small>Hari 61–90</small></button></div>
+    <div class="daylist" id="dayList"></div>
+    <p class="muted">Angka kecil adalah nilai terbaik. Bingkai emas menandai tryout. Hari berikutnya terbuka setelah kuis dikirim.</p>
+   </section>
+   <section class="panel"><h3>Nilai per kategori</h3><div id="catStats"></div></section>
+   <section class="panel"><h3>Soal yang pernah salah</h3><p class="muted" id="wrongText"></p><button type="button" class="btn secondary" id="practiceBtn">Latih sekarang</button></section>
+   <div class="notice"><b>Bukan kisi-kisi resmi.</b> Cocokkan syarat, materi, dan bentuk tes dengan pengumuman panitia serta peraturan kabupaten/kota tempatmu mendaftar.</div>
+   <details class="panel"><summary>Cadangkan progres</summary>
+    <p class="muted">Progres hanya tersimpan di browser ini. Unduh cadangan sebelum ganti HP atau menghapus data browser.</p>
+    <div class="actions"><button type="button" class="btn secondary" id="backupBtn">Unduh cadangan</button><button type="button" class="btn secondary" id="restoreBtn">Pulihkan</button><button type="button" class="btn danger" id="resetBtn">Hapus progres</button></div>
+    <input type="file" id="restoreFile" accept=".json,application/json" hidden aria-label="Berkas cadangan">
+   </details>
+   <details class="panel"><summary>Mode admin</summary>
+    <form id="adminForm"><div id="pinRow"><label for="adminPin">PIN admin</label><input class="field" id="adminPin" type="password" autocomplete="off"></div>
+     <button class="btn secondary" id="adminToggle">Aktifkan mode admin</button></form>
+    <p class="error" id="adminMsg" role="status"></p>
+    <div id="adminControls" hidden>
+     <p class="muted">Semua hari dapat dibuka selama mode admin aktif.</p>
+     <label for="jumpDay">Buka untuk peserta sampai hari</label><input class="field" id="jumpDay" type="number" inputmode="numeric" min="1" max="90" value="1">
+     <div class="actions"><button type="button" class="btn" id="unlockBtn">Buka hari</button><button type="button" class="btn secondary" id="exportBtn">Unduh rekap CSV</button></div>
+     <p class="muted">Google Sheets: <b id="sheetsStatus"></b></p>
+    </div>
+   </details>
+  </aside>
+ </div>
+</main>
+<footer>DESA PREP 90. Materi perlu disesuaikan dengan ketentuan seleksi setempat.</footer>
+<script src="curriculum.js"></script><script src="app.js"></script>
+</body></html>
